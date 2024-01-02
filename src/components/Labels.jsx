@@ -6,25 +6,25 @@ function Labels(props) {
             <span id="break-label">
             <span>Break Length</span> <br />
             <button id="break-decrement">
-            down
+            &#9660;
             </button>
             <span id="break-length">
             5
             </span>
             <button id="break-increment">
-            up
+            &#9650;
             </button>
         </span>
         <span id="session-label">
         <span>Session Length</span>  <br />  
         <button id="session-decrement">
-        down
+        &#9660;
         </button>
         <span id="session-length">
         25
         </span>
         <button id="session-increment">
-        up
+        &#9650;
         </button>
                 </span>
         </div>

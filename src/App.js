@@ -8,7 +8,7 @@ function App() {
   return (
     <div className='container'> 
       <Title/>
-      <Labels />
+      <Labels /><br />
      <Session />
     </div>
   );
