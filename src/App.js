@@ -1,17 +1,15 @@
 import './App.css';
-import BreakLabel from './components/BreakLabel';
+import Labels from './components/Labels';
 import Title from './components/Title';
-import SessionLabel from './components/SessionLabel';
 import Session from './components/Session';
 
 
 function App() {
   return (
-    <div > 
+    <div className='container'> 
       <Title/>
-      <BreakLabel />
-      <SessionLabel />
-      <Session />
+      <Labels />
+     <Session />
     </div>
   );
 }
