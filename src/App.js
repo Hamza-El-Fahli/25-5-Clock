@@ -1,13 +1,17 @@
-import logo from './logo.svg';
 import './App.css';
-import BreakLength from './components/BreakLength';
+import BreakLabel from './components/BreakLabel';
+import Title from './components/Title';
+import SessionLabel from './components/SessionLabel';
+import Session from './components/Session';
+
+
 function App() {
   return (
     <div > 
-      
-
-
-      <BreakLength />
+      <Title/>
+      <BreakLabel />
+      <SessionLabel />
+      <Session />
     </div>
   );
 }
