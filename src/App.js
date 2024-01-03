@@ -14,6 +14,7 @@ class App extends React.Component {
     };
     this.setSL = this.setSL.bind(this);
     this.setBL = this.setBL.bind(this);
+    
   }
 
   setBL = (newBL) => {

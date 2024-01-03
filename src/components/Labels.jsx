@@ -13,17 +13,38 @@ class Labels extends React.Component {
         this.handleClickSLInc = this.handleClickSLInc.bind(this)
     }
     handleClickBLDec() {
-        
-        this.setState((prevState) => ({
+
+        if(this.state.BL > 1){this.setState((prevState) => ({
           BL: prevState.BL - 1,
         }), () => {
           this.props.onBreakLength(this.state.BL);
-        });
+        });}
       }
     
-handleClickBLInc(){}
-handleClickSLDec(){}
-handleClickSLInc(){}
+handleClickBLInc(){
+    
+    this.setState((prevState) => ({
+        BL: prevState.BL + 1,
+      }), () => {
+        this.props.onBreakLength(this.state.BL);
+      });
+}
+handleClickSLDec(){
+    if(this.state.SL > 1)
+    this.setState((prevState) => ({
+        SL: prevState.SL - 1,
+      }), () => {
+        this.props.onBreakLength(this.state.BL);
+      });
+}
+handleClickSLInc(){
+    
+    this.setState((prevState) => ({
+        SL: prevState.SL + 1,
+      }), () => {
+        this.props.onBreakLength(this.state.SL);
+      });
+}
     
   render() {
     return (
@@ -37,7 +58,7 @@ handleClickSLInc(){}
         <span id="session-label">
           <span>Session Length</span> <br />
           <button onClick={this.handleClickSLDec}  id="session-decrement">&#9660;</button>
-          <span id="session-length">25</span>
+          <span id="session-length">{this.state.SL}</span>
           <button onClick={this.handleClickSLInc} id="session-increment">&#9650;</button>
         </span>
       </div>
