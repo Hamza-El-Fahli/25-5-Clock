@@ -12,6 +12,8 @@ class App extends React.Component {
       SL: 25,
       timer: 25 * 60,
     };
+    this.setSL = this.setSL.bind(this);
+    this.setBL = this.setBL.bind(this);
   }
 
   setBL = (newBL) => {
@@ -31,7 +33,7 @@ setTimer = (newTimer) => {
     return (
       <div className='container'>
         <Title />
-        <Labels BL={this.state.BL} setBL={this.setBL} SL={this.state.SL} setSL={this.setSL} />
+        <Labels onBreakLength={this.setBL} onSessionLength={this.setSL} />
         <Session timer={this.state.timer} setTimer={this.setTimer} />
 
       </div>
