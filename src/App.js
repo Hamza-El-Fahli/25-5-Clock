@@ -36,7 +36,7 @@ setTimer = (newTimer) => {
       <div className='container'>
         <Title />
         <Labels onBreakLength={this.setBL} onSessionLength={this.setSL} />
-        <Session timer={this.state.timer} setTimer={this.setTimer} />
+        <Session timer={this.state.timer} setTimer={this.setTimer} sL={this.state.SL} />
 
       </div>
     );

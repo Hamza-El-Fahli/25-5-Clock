@@ -7,7 +7,7 @@ class Session extends React.Component {
       timer: props.timer,
       minutes: Math.round(this.props.timer / 60),
       seconds: ((this.props.timer % 60)),
-      int: false
+      isInterval: false
     };
     this.startInterval = this.startInterval.bind(this);
     this.stopInterval = this.stopInterval.bind(this);
@@ -22,6 +22,7 @@ class Session extends React.Component {
   componentDidUpdate(prevProps) {
     // console.log('updated '+this.props.timer+' to '+prevProps.timer);
     if (this.props.timer !== prevProps.timer) {
+
       this.setState({
         timer: this.props.timer,
         minutes: Math.floor(this.props.timer / 60),
@@ -33,33 +34,32 @@ class Session extends React.Component {
 
 
   count() {
+    console.log(this.state.timer)
     this.setState((previous) => ({
-      timer: previous.timer - 1,
-      minutes: Math.floor((previous.timer - 1) / 60),
-      seconds: (previous.timer - 1) % 60,
+      timer: (previous.timer-1),
+      minutes: Math.floor((previous.timer-1) / 60),
+      seconds: (previous.timer-1) % 60,
     }), () => {
       this.props.setTimer(this.state.timer)
     })
   }
   startInterval() {
-    if (this.state.int === false) {
+    if (this.state.isInterval === false) {
       this.countInterval = setInterval(this.count, 100);
-      this.state.int = true;
+      this.state.isInterval = true;
     }
   }
   stopInterval() {
     clearInterval(this.countInterval);
-    this.state.int = false;
+    this.state.isInterval = false;
 
   }
   resetTimer() {
     this.setState((previous) => ({
-      timer: 25 * 60,
-      minutes: 25,
-      seconds: 0
-    }), () => {
-      this.props.setTimer(this.state.timer)
-    })
+      timer: this.props.sL*60,
+      minutes: Math.floor(this.props.sL),
+      seconds: (this.props.sL*60 )% 60,
+    }))
 
   }
 

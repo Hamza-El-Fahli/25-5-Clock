@@ -34,7 +34,6 @@ handleClickSLDec(){
     this.setState((prevState) => ({
         SL: prevState.SL - 1,
       }), () => {
-        console.log(this.state.SL)
         this.props.onSessionLength(this.state.SL);
       });
 }
