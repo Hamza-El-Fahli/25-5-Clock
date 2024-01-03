@@ -15,6 +15,7 @@ class App extends React.Component {
     this.setSL = this.setSL.bind(this);
     this.setBL = this.setBL.bind(this);
     this.setTimer = this.setTimer.bind(this);
+    this.startmusic = this.startmusic.bind(this);
   }
 
   setBL = (newBL) => {
@@ -27,8 +28,18 @@ setSL = (newSL) => {
 };
 
 setTimer = (newTimer) => {
+  if(newTimer == 0){
+    this.setState({ timer: this.state.BL*60 });
+    this.startmusic();
+  }
+  else{
   this.setState({ timer: newTimer });
+}
 };
+
+startmusic(){
+  console.log('mosicaaaa');
+}
 
 
   render() {

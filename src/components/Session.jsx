@@ -20,7 +20,6 @@ class Session extends React.Component {
     this.countInterval = {};
   }
   componentDidUpdate(prevProps) {
-    // console.log('updated '+this.props.timer+' to '+prevProps.timer);
     if (this.props.timer !== prevProps.timer) {
 
       this.setState({
@@ -34,7 +33,6 @@ class Session extends React.Component {
 
 
   count() {
-    console.log(this.state.timer)
     this.setState((previous) => ({
       timer: (previous.timer-1),
       minutes: Math.floor((previous.timer-1) / 60),
@@ -66,7 +64,6 @@ class Session extends React.Component {
 
 
   render() {
-    // console.log('ssss')
 
     return (
       <div>
