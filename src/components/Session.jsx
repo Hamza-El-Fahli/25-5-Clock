@@ -1,17 +1,70 @@
 import React from 'react';
 
 class Session extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      timer: props.timer,
+      minutes: Math.round(this.props.timer / 60),
+      seconds: ((this.props.timer % 60)),
+      int: false
+    };
+    this.startInterval = this.startInterval.bind(this);
+    this.stopInterval = this.stopInterval.bind(this);
+    this.resetTimer = this.resetTimer.bind(this);
+    this.count = this.count.bind(this)
+  }
+  count() {
+    this.setState((previous) => ({
+      timer: previous.timer - 1,
+      minutes: Math.floor((previous.timer - 1) / 60),
+      seconds: (previous.timer - 1) % 60,
+    }), () => {
+      this.props.setTimer(this.state.timer)
+    })
+  }
+  startInterval() {
+    if (this.state.int === false) {
+      this.countInterval = setInterval(this.count, 100);
+      this.state.int = true;
+    }
+  }
+  stopInterval() {
+    clearInterval(this.countInterval);
+    this.state.int = false;
+
+  }
+  resetTimer() {
+    this.setState((previous) => ({
+      timer: 25 * 60,
+      minutes: 25,
+      seconds: 0
+    }), () => {
+      this.props.setTimer(this.state.timer)
+    })
+
+  }
+  countInterval = {};
+  componentDidMount() {
+    // Initialize interval when the component mounts
+    this.countInterval = {};
+  }
+
+
+
   render() {
+    // console.log('ssss')
+
     return (
       <div>
         <div className='timer'>
           <span id="timer-label">Session</span>
-          <span id="time-left">25:00</span>
+          <span id="time-left">{this.state.minutes < 10 ? '0' + this.state.minutes : this.state.minutes}:{this.state.seconds < 10 ? '0' + this.state.seconds : this.state.seconds}</span>
         </div>
         <div className='session_constrols'>
-          <button id="start">&#x25B6;</button>
-          <button id="stop">&#x275A;&#x275A;</button>
-          <button id="reset">&#x21BA;</button>
+          <button onClick={this.startInterval} id="start">&#x25B6;</button>
+          <button onClick={this.stopInterval} id="stop">&#x275A;&#x275A;</button>
+          <button onClick={this.resetTimer} id="reset">&#x21BA;</button>
         </div>
       </div>
     );

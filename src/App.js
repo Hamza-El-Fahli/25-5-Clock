@@ -14,7 +14,7 @@ class App extends React.Component {
     };
     this.setSL = this.setSL.bind(this);
     this.setBL = this.setBL.bind(this);
-    
+    this.setTimer = this.setTimer.bind(this);
   }
 
   setBL = (newBL) => {
@@ -23,6 +23,7 @@ class App extends React.Component {
 
 setSL = (newSL) => {
   this.setState({ SL: newSL });
+  this.setState(()=>({ timer: newSL*60}))
 };
 
 setTimer = (newTimer) => {
