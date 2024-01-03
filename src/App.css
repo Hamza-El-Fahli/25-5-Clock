@@ -1,6 +1,6 @@
 body{
   background-color: #16162D;
-  color : white
+  color : white;
 }
 
 .container{
@@ -68,7 +68,10 @@ body{
 button{
   background-color: transparent;
   border: 0;
-  cursor: pointer;
   color: aliceblue;
   font-size: 25px;
+  border-radius: 5px;
+}
+button:hover{
+  background-color: rgba(0, 0, 0, 0.5);
 }

@@ -4,8 +4,8 @@ class Labels extends React.Component {
     constructor(props){
         super(props)
         this.state = {
-            BL : 5,
-            SL : 25
+            BL : props.BL,
+            SL : props.SL
         }
         this.handleClickBLDec = this.handleClickBLDec.bind(this)
         this.handleClickBLInc = this.handleClickBLInc.bind(this)
@@ -44,7 +44,13 @@ handleClickSLInc(){
         this.props.onSessionLength(this.state.SL);
       });
 }
-    
+    componentDidUpdate(prevProps){
+      if ((this.props.SL !== prevProps.SL)||(this.props.BL !== prevProps.BL)) 
+      this.setState(()=>({
+        BL : this.props.BL,
+        SL : this.props.SL
+    }))
+    }
   render() {
     return (
       <div className="labels">

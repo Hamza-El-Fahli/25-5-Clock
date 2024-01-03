@@ -7,7 +7,8 @@ class Session extends React.Component {
       timer: props.timer,
       minutes: Math.round(this.props.timer / 60),
       seconds: ((this.props.timer % 60)),
-      isInterval: false
+      isInterval: false,
+      break : props.break
     };
     this.startInterval = this.startInterval.bind(this);
     this.stopInterval = this.stopInterval.bind(this);
@@ -53,27 +54,50 @@ class Session extends React.Component {
 
   }
   resetTimer() {
+    this.stopInterval();
     this.setState((previous) => ({
-      timer: this.props.sL*60,
+      timer: 25*60,
       minutes: Math.floor(this.props.sL),
       seconds: (this.props.sL*60 )% 60,
-    }))
+      break : false
+    }),()=>{
+      this.props.setBreak(this.state.break);
+      this.props.setTimer(this.state.timer,true)
+
+    })
 
   }
 
-
+  chooseInterval(){
+    if (this.state.isInterval === false) {
+      this.startInterval();
+    }else{
+      this.stopInterval();
+    }
+  }
 
   render() {
 
     return (
       <div>
-        <div className='timer'>
-          <span id="timer-label">Session</span>
+        <div className='timer'
+        style={{
+            color : this.state.timer < 60 ? 'red' : 'white'
+        }}
+        >
+          <span id="timer-label">{ this.state.break ? 'Break' : 'Session'}</span>
           <span id="time-left">{this.state.minutes < 10 ? '0' + this.state.minutes : this.state.minutes}:{this.state.seconds < 10 ? '0' + this.state.seconds : this.state.seconds}</span>
         </div>
         <div className='session_constrols'>
-          <button onClick={this.startInterval} id="start">&#x25B6;</button>
-          <button onClick={this.stopInterval} id="stop">&#x275A;&#x275A;</button>
+          <span id="start_stop"
+          onClick={this.chooseInterval.bind(this)} >
+                <button
+                // onClick={this.startInterval} 
+                id="start">&#x25B6;</button>
+                <button 
+                // onClick={this.stopInterval}
+                id="stop">&#x275A;&#x275A;</button>
+          </span>
           <button onClick={this.resetTimer} id="reset">&#x21BA;</button>
         </div>
       </div>
