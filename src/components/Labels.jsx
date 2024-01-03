@@ -34,15 +34,14 @@ handleClickSLDec(){
     this.setState((prevState) => ({
         SL: prevState.SL - 1,
       }), () => {
-        this.props.onBreakLength(this.state.BL);
+        this.props.onSessionLength(this.state.BL);
       });
 }
 handleClickSLInc(){
-    
     this.setState((prevState) => ({
         SL: prevState.SL + 1,
       }), () => {
-        this.props.onBreakLength(this.state.SL);
+        this.props.onSessionLength(this.state.SL);
       });
 }
     

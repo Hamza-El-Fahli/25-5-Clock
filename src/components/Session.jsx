@@ -14,6 +14,24 @@ class Session extends React.Component {
     this.resetTimer = this.resetTimer.bind(this);
     this.count = this.count.bind(this)
   }
+  countInterval ;
+
+  componentDidMount() {
+    this.countInterval = {};
+  }
+  componentDidUpdate(prevProps) {
+    console.log('updated '+this.props.timer+' to '+prevProps.timer);
+    if (this.props.timer !== prevProps.timer) {
+      this.setState({
+        timer: this.props.timer,
+        minutes: Math.floor(this.props.timer / 60),
+        seconds: this.props.timer % 60,
+      });
+    }
+  }
+
+
+
   count() {
     this.setState((previous) => ({
       timer: previous.timer - 1,
@@ -43,11 +61,6 @@ class Session extends React.Component {
       this.props.setTimer(this.state.timer)
     })
 
-  }
-  countInterval = {};
-  componentDidMount() {
-    // Initialize interval when the component mounts
-    this.countInterval = {};
   }
 
 
