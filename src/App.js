@@ -1,84 +1,128 @@
 import React from 'react';
 import './App.css';
-import Labels from './components/Labels';
-import Title from './components/Title';
-import Session from './components/Session';
 import Audio from './audio/FCC- 25 + 5 Clock.wav';
 
 
 class App extends React.Component {
   constructor(props) {
     super(props);
-    this.state = {
-      BL: 5,
-      SL: 25,
-      timer: 25 * 60,
-      break : false
-    };
-    this.setSL = this.setSL.bind(this);
-    this.setBL = this.setBL.bind(this);
-    this.setTimer = this.setTimer.bind(this);
-    this.setBreak = this.setBreak.bind(this);
   }
 
-  setBL = (newBL) => {
-    this.setState({ BL: newBL });
-  }; 
-  
 
-setSL = (newSL) => {
-  this.setState({ SL: newSL });
-  this.setState(()=>({ timer: newSL*60}))
-};
-
-setTimer = (newTimer,reseter = false) => {
-  if(reseter){
-    this.setState(()=>({
-      BL: 5,
-      SL: 25,
-      timer: 25 * 60,
-      break : false
-    }));
-    return 0;
-  }
-  if(newTimer == 0){
-    this.setState({ timer: this.state.BL*60});
-    this.startmusic();
-  }
-  else{
-  this.setState({ timer: newTimer });
-}
-};
-
-
-setBreak = (newBrake)=>{
-  this.setState({break : newBrake});
-}
-
-componentDidMount() {
-
-this.startmusic = ()=>{
-  console.log('mosicaaaa');
-  document.getElementById("beep").play();
-}
-this.startmusic = this.startmusic.bind(this);
-
-}
 
   render() {
     return (
       <div className='container'>
         <Title />
-        <Labels onBreakLength={this.setBL} BL={this.state.BL} SL={this.state.SL} onSessionLength={this.setSL} />
-        <Session timer={this.state.timer} setTimer={this.setTimer} sL={this.state.SL} break={this.state.break}
-        setBreak={this.setBreak}
-        />
-        <audio id='beep' style={{display:'none'}}>
-        <source src={Audio} type="audio/wav" />
+        <Labels  />
+        <Session    />
+        <audio id='beep' style={{display:'none'}} type="audio/wav" src={Audio}>
         </audio>
       </div>
     );
   }
 }
+
+
+class Title extends React.Component {
+  render() {
+    return (
+      <div className='title'>
+        <h1>25+5 Clock</h1>
+      </div>
+    );
+  }
+}
+
+
+class Labels extends React.Component {
+  constructor(props){
+      super(props)
+  }
+  
+
+
+render() {
+  return (
+    <div className="labels">
+      <span id="break-label">
+        <span>Break Length</span> <br />
+        <button  id="break-decrement">&#9660;</button>
+        <span id="break-length"></span>
+        <button   id="break-increment">&#9650;</button>
+      </span>
+      <span id="session-label">
+        <span>Session Length</span> <br />
+        <button  id="session-decrement">&#9660;</button>
+        <span id="session-length"></span>
+        <button id="session-increment">&#9650;</button>
+      </span>
+    </div>
+  );
+}
+}
+
+
+
+
+class Session extends React.Component {
+  constructor(props) {
+    super(props);
+
+  }
+  
+
+  render() {
+
+    return (
+      <div>
+        <div className='timer'
+        // style={{
+            // color : this.state.timer < 60 ? 'red' : 'white'
+        // }}
+        >
+          <span id="timer-label"></span>
+          <span id="time-left"></span>
+        </div>
+        <div className='session_constrols'>
+          <span id="start_stop" >
+                <button
+                id="start">&#x25B6;</button>
+                <button 
+                id="stop">&#x275A;&#x275A;</button>
+          </span>
+          <button id="reset">&#x21BA;</button>
+        </div>
+      </div>
+    );
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 export default App;
