@@ -1,6 +1,6 @@
 import React from 'react';
 import './App.css';
-import Audio from './audio/FCC- 25 + 5 Clock.wav';
+let Audio = 'https://cdn.freecodecamp.org/testable-projects-fcc/audio/BeepSound.wav'
 
 
 class App extends React.Component {
@@ -25,16 +25,18 @@ class App extends React.Component {
     this.setState({
       time : this.state.time - 1
     })}
-    else{if(this.state.breakOn === false)
+    else{if(this.state.breakOn === false){
       this.setState({
         breakOn : true,
         time : this.state.breakTime*60
       })
-      else
+      playAudio()
+  }
+      else{
       this.setState({
           breakOn : false,
           time : this.state.sessionTime*60
-        })
+        })}
     }
   }
   start_stop(){
@@ -52,6 +54,7 @@ class App extends React.Component {
 
   }
   reset(){
+    pauseAudio();
     if(this.state.timerOn == true)
       clearInterval(this.state.inter)
     this.setState({
@@ -109,7 +112,7 @@ class App extends React.Component {
         breakOn={this.state.breakOn}
           timer={this.state.time} start_stop={this.start_stop} reset={this.reset}
           />
-        <audio id='beep' style={{display:'none'}} type="audio/wav" src={Audio}>
+        <audio id='beep' style={{display:'none'}} type="audio/wav" src={'https://cdn.freecodecamp.org/testable-projects-fcc/audio/BeepSound.wav'}>
         </audio>
       </div>
     );
@@ -192,14 +195,16 @@ class Session extends React.Component {
 
 
 
+const audio = document.getElementById('beep');
 
+function playAudio() {
+    audio.play();
+}
 
-
-
-
-
-
-
+function pauseAudio() {
+   audio.currentTime = 0;
+    audio.pause();
+}
 
 
 
