@@ -23,7 +23,7 @@ The 25+5 Clock is a time management technique that uses a timer to break down wo
 
 1. Clone the repository:
    ```
-   git clone https://github.com/your-username/25-5-clock.git
+   git clone https://github.com/hamza-el-fahli/25-5-clock.git
    ```
 
 2. Navigate to the project directory:
@@ -53,7 +53,7 @@ The 25+5 Clock is a time management technique that uses a timer to break down wo
 
 ## Contributing
 
-Contributions, issues, and feature requests are welcome. Feel free to check [issues page](https://github.com/your-username/25-5-clock/issues) if you want to contribute.
+Contributions, issues, and feature requests are welcome. Feel free to check [issues page](https://github.com/hamza-el-fahli/25-5-clock/issues) if you want to contribute.
 
 ## License
 
